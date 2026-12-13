@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МК · Осмотр перед оклейкой</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111314;color:#fafafa;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1250px;margin:auto;padding:0 4vw 40px}
+header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:92px}
+strong{font-size:36px;letter-spacing:-3px;font-weight:1000;font-style:italic}
+small,footer{color:#bfc1c3;font-size:14px}
+.layout{display:grid;grid-template-columns:46% 54%;border-radius:24px;overflow:hidden}
+aside{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#07090bd9,transparent 58%,#07090bed),url(bmw.jpg) 48% 50%/cover;padding:42px;min-height:660px}
+h1{font-size:clamp(40px,4.6vw,68px);letter-spacing:-.055em;line-height:1.02;margin:14px 0}
+.eyebrow{color:#d2fa60;font-size:13px;letter-spacing:2px;font-weight:750}
+p{margin:8px 0 18px}
+article{background:#f8f8f5;color:#171916;padding:40px clamp(22px,4vw,56px);display:flex;flex-direction:column}
+nav{gap:6px;color:#70756d;font-size:14px}
+nav span{flex:1;padding-top:10px;border-top:3px solid #dcdfd6}
+nav .on{border-color:#658b11;color:#20251b;font-weight:650}
+h2{font-size:32px;letter-spacing:-1.2px;margin:28px 0 10px;line-height:1.15}
+label,legend{display:block;font-weight:600;font-size:15px;margin:20px 0 8px}
+input,button,.upload{font:inherit;border:1px solid #d6d9d1;border-radius:11px;background:white;color:inherit;padding:13px}
+input{width:100%;min-width:0}
+button,.upload{cursor:pointer;font-weight:550}
+button:hover,.upload:hover{border-color:#648022}
+button[aria-pressed=true]{background:#22251e;color:white;border-color:#22251e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid button{font-size:15px;padding:12px 3px}
+.upload{display:block;text-align:center;border-style:dashed;background:transparent;margin:18px 0 5px}
+.muted,article small{color:#5d635a;font-size:14px}
+.actions{margin-top:auto;padding-top:24px;display:flex;gap:12px}
+.primary{background:#c4f451;color:#12170a;border:0;flex:1;padding:16px;font-weight:700}
+.primary:hover{background:#b5e73d}
+footer{padding-top:18px}
+[hidden]{display:none!important}
+#photos{display:flex;gap:8px;flex-wrap:wrap}
+#photos button{padding:0;position:relative;overflow:hidden}
+#photos img,#summary img{width:85px;height:68px;object-fit:cover;display:block}
+#photos b{position:absolute;top:0;right:0;background:#151515;color:white;width:22px}
+#dates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#dates button{font-size:14px;padding:12px 2px}
+#dates b{display:block;font-size:21px}
+#summary p{margin:0;border-bottom:1px solid #d9ddd3;padding:13px 0;overflow-wrap:anywhere}
+#summary small{display:block;margin-bottom:4px}
+#summary img{display:inline-block;margin:8px 5px 0 0}
+#error{color:#9b341c;margin-top:12px}
+:focus-visible{outline:3px solid #648022;outline-offset:2px}
+@media(max-width:780px){
+main{padding:0 12px 20px}header{height:64px;padding:0 5px}strong{font-size:28px}
+.layout{grid-template-columns:1fr;border-radius:16px}
+aside{padding:22px;min-height:216px;background-position:center 54%}
+aside p{margin:0;font-size:14px;text-shadow:0 1px 4px #000}
+h1{font-size:36px;margin:6px 0 22px}h2{font-size:27px;margin-top:22px}
+article{padding:22px 17px}nav{font-size:13px}.grid button{font-size:14px}
+footer{font-size:13px}header small{font-size:12px}.row{gap:8px}
+}
+
+body{background:radial-gradient(ellipse at 10% 35%,#152035,transparent 55%),#080a0f;color:#f8faff}
+header img{width:86px;height:86px;mix-blend-mode:screen;object-fit:cover;clip-path:ellipse(50% 46%)}
+header>small{border:1px solid #363b49;padding:6px 14px;border-radius:50px}
+.layout{border:1px solid #303746;box-shadow:0 24px 70px #0005}
+aside{background:linear-gradient(#090e18 4%,#090e18f5 21%,transparent 45%,transparent 63%,#090e18 83%),url(bmw.jpg) center 48%/100% auto no-repeat,#090e18;padding:clamp(26px,3vw,44px)}
+aside p{font-size:17px;max-width:380px;color:#edf1fd}
+h1{font-size:clamp(36px,4.2vw,60px)}
+.eyebrow{color:#b9d3ff;display:flex;align-items:center;gap:12px;font-size:12px}
+.eyebrow:before{content:"";width:26px;height:14px;transform:skew(-30deg);background:linear-gradient(90deg,#91baff 25%,transparent 25% 36%,#3f68eb 36% 62%,transparent 62% 74%,#dc2669 74%)}
+article{background:#121620;color:white;padding-block:32px}
+nav{color:#a2acbf}nav span{border-color:#31394b}nav .on{border-color:#719eff;color:#c0d5ff}
+button,input,.upload{background:#1b202d;border-color:#363f52;color:#eef3ff;transition:background .18s,border-color .18s}
+input::placeholder,.muted,article small,footer{color:#a9b3c7}
+button:hover,.upload:hover{border-color:#83acff}
+button[aria-pressed=true]{background:#213965;border-color:#80adff;color:white}
+.upload{background:transparent;color:#c3d6ff;border-color:#526383}
+.primary{background:linear-gradient(105deg,#245eea,#3e50cf);color:white;box-shadow:0 6px 24px #1948cb38}
+.primary:after{content:"→";float:right;font-size:21px;line-height:1}
+.primary:hover{background:#315fea}
+:focus-visible{outline-color:#94baff}#error{color:#ff99b4}#summary p{border-color:#343b49}
+@media(max-width:780px){
+header img{width:59px;height:59px}
+aside{min-height:310px;padding:18px;background:linear-gradient(#080d19ed,transparent 46%,#05091422 61%,#080d19 94%),url(bmw.jpg) center 56%/cover}
+h1{font-size:30px;text-shadow:0 2px 10px #000}aside p{font-size:14px}aside small{font-size:12px}
+article{padding:21px 16px}.eyebrow{font-size:10px}
+}
+@media(max-width:780px){
+main{padding:0 8px max(12px,env(safe-area-inset-bottom))}
+header{height:54px}header img{width:50px;height:50px}
+header>small{padding:4px 8px}
+aside{min-height:clamp(194px,55vw,265px);padding:14px 16px;background-image:linear-gradient(145deg,#080d19e6,transparent 64%),linear-gradient(transparent 55%,#080d19 98%),url(bmw.jpg);background-size:cover;background-position:center 51%}
+aside p{display:none}h1{font-size:26px;margin:4px 0}
+article{padding:15px 14px 18px;min-width:0}
+nav span{padding-top:6px}
+h2{font-size:24px;margin:15px 0 6px}
+label{margin:13px 0 6px}
+input{padding:11px}
+.grid{gap:6px}.grid button{min-height:45px;padding:9px 2px}
+.upload{margin:12px 0 5px;padding:10px}
+article small,.muted{font-size:13px}
+.actions{padding-top:12px;gap:7px}
+.actions button{padding:13px 10px;font-size:15px}
+#error:empty{display:none}
+#dates button{padding:8px 1px}
+button,.upload{touch-action:manipulation}
+@media(max-width:359px){header{gap:3px}header>small{white-space:nowrap;font-size:11px!important}.row{gap:3px}.grid button,nav,header small{font-size:12px}.actions button{font-size:13px}.primary:after{display:none}}
+}
+@media(min-width:781px){.mobile-note{display:none}}
+</style>
+<main>
+<header><div class="row"><img src="mk.jpg" alt="МК"><small>Детейлинг · Москва</small></div><small>Демо записи</small></header>
+<div class="layout">
+<aside><div><div class="eyebrow">ЗАЩИТНАЯ ПЛЁНКА</div><h1>Осмотр перед<br>оклейкой</h1></div>
+<div><p>Мастер проверит состояние кузова и назовёт точную стоимость на месте.</p><small>Москва · ул. Обручева, 36, корп. 2</small></div></aside>
+<article>
+<nav><span>Автомобиль</span><span>Время</span><span>Заявка</span></nav>
+<section>
+<h2>Что хотите оклеить?</h2>
+<small class="mobile-note">Точную цену мастер назовёт после осмотра.</small><label for="car">Марка, модель и год</label>
+<input id="car" placeholder="Например, BMW X5, 2022" maxlength="90">
+<label id="zoneLabel">Зоны оклейки</label>
+<div id="zones" class="grid" role="group" aria-labelledby="zoneLabel"></div>
+<label class="upload" for="file" tabindex="0">＋ Добавить фото кузова</label>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div id="photos"></div><small>До 4 фото по 10 МБ. Останутся на устройстве.</small>
+</section>
+<section hidden>
+<h2>Когда вам удобно?</h2>
+<p class="muted">Выберите желаемое время по Москве. В демо показаны примеры, реальную запись подтверждает мастер.</p>
+<label id="dayLabel">День осмотра</label><div id="dates" role="group" aria-labelledby="dayLabel"></div>
+<label id="timeLabel">Время</label><div class="grid" id="times" role="group" aria-labelledby="timeLabel"></div>
+<label for="note">Что ещё учесть мастеру?</label><input id="note" placeholder="Например, на капоте есть сколы" maxlength="200">
+</section>
+<section hidden>
+<h2>Так увидит заявку мастер</h2>
+<p class="muted">Пример заявки из чата. Ничего не отправлено, время не забронировано.</p>
+<div id="summary"></div>
+</section>
+<div id="error" role="alert"></div>
+<div class="actions"><button id="back" hidden>Назад</button><button class="primary" id="next">Выбрать время</button></div>
+</article></div>
+<footer>Демонстрация · данные остаются в браузере</footer>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const sections = document.querySelectorAll('section')
+let step = 0
+let photos = []
+function choices(id, labels, multiple=false) {
+  const group = el(id)
+  for (const label of labels) {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.dataset.label = label
+    button.ariaPressed = 'false'
+    button.onclick = () => {
+      const selected = button.ariaPressed === 'true'
+      for (const other of group.children) {
+        if (!multiple || label === 'Весь кузов' || other.dataset.label === 'Весь кузов') other.ariaPressed = 'false'
+      }
+      button.ariaPressed = String(!selected)
+      el('error').textContent = ''
+    }
+    group.append(button)
+  }
+}
+choices('zones',['Капот','Бампер','Крылья','Фары','Зеркала','Пороги','Двери','Крыша','Весь кузов'],true)
+const days = []
+const today = new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Moscow'}))
+for (let i=1;i<=8;i++) {
+  const day = new Date(today)
+  day.setDate(day.getDate()+i)
+  days.push(day.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'}))
+}
+choices('dates',days)
+choices('times',['10:00','11:30','13:00','14:30','16:00','17:30'])
+function renderPhotos() {
+  el('photos').replaceChildren()
+  photos.forEach((url,index)=>{
+    const remove = document.createElement('button')
+    remove.setAttribute('aria-label','Удалить фото '+(index+1))
+    const image = new Image()
+    image.src = url
+    image.alt = 'Фото машины'
+    const cross = document.createElement('b')
+    cross.textContent = '×'
+    remove.append(image,cross)
+    remove.onclick = ()=>{
+      URL.revokeObjectURL(url)
+      photos.splice(index,1)
+      renderPhotos()
+    }
+    el('photos').append(remove)
+  })
+}
+document.querySelector('.upload').onkeydown = e=>{
+  if (['Enter',' '].includes(e.key)) {e.preventDefault();el('file').click()}
+}
+el('file').onchange = e=>{
+  el('error').textContent = ''
+  for (const file of e.target.files) {
+    if (photos.length>=4 || file.size>10485760 || !['image/jpeg','image/png','image/webp'].includes(file.type)) {
+      el('error').textContent = 'Подойдут до 4 фото JPG, PNG или WebP до 10 МБ каждое.'
+      continue
+    }
+    photos.push(URL.createObjectURL(file))
+  }
+  e.target.value = ''
+  renderPhotos()
+}
+function selected(id) {
+  return [...el(id).querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.label).join(', ')
+}
+function show(n) {
+  step=n
+  sections.forEach((section,i)=>section.hidden=i!==step)
+  document.querySelectorAll('nav span').forEach((item,i)=>item.classList.toggle('on',i<=step))
+  el('back').hidden = step===0
+  el('next').textContent = ['Выбрать время','Посмотреть заявку','Начать заново'][step]
+  el('error').textContent = ''
+  if (matchMedia('(max-width:780px)').matches && (n || el('car').value)) document.querySelector('article').scrollIntoView()
+  else window.scrollTo(0,0)
+}
+el('back').onclick=()=>show(step-1)
+el('next').onclick=()=>{
+  if (step===0 && (!el('car').value.trim() || !selected('zones'))) {
+    el('error').textContent='Укажите автомобиль и выберите хотя бы одну зону.'
+    return
+  }
+  if (step===1) {
+    if (!selected('dates') || !selected('times')) {
+      el('error').textContent='Выберите день и время осмотра.'
+      return
+    }
+    const summary=el('summary')
+    summary.replaceChildren()
+    for (const [title,value] of [['Автомобиль',el('car').value],['Оклейка',selected('zones')],['Желаемое время',selected('dates')+' · '+selected('times')+' мск'],['Комментарий',el('note').value]]) {
+      if (!value.trim()) continue
+      const row=document.createElement('p')
+      const caption=document.createElement('small')
+      caption.textContent=title
+      row.append(caption,value)
+      summary.append(row)
+    }
+    for (const url of photos) {
+      const image=new Image()
+      image.src=url
+      image.alt='Фото автомобиля'
+      summary.append(image)
+    }
+  }
+  if (step===2) {
+    el('car').value=el('note').value=''
+    document.querySelectorAll('[aria-pressed]').forEach(button=>button.ariaPressed='false')
+    photos.forEach(url=>URL.revokeObjectURL(url))
+    photos=[]
+    renderPhotos()
+    el('summary').replaceChildren()
+    return show(0)
+  }
+  show(step+1)
+}
+show(0)
+</script>
+</html>
